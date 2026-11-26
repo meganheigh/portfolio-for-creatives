@@ -1242,7 +1242,6 @@ a.nav-link-primary:hover {
 }
 /* Container for project description */
 .project-description-container {
-  padding: var(--padding-small);
   width: 100%;
   margin-bottom: 1rem; /* Space below the description */
 }
