@@ -820,12 +820,10 @@ a.nav-link-primary:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--padding-small);
   margin-bottom: 1rem;
+  gap: 1rem;
 }
 .section-item {
-  padding: var(--padding-small);
-  margin: 1rem;
 }
 
 /* 
@@ -1230,6 +1228,9 @@ a.nav-link-primary:hover {
   width: 100%;
   margin-bottom: 1rem;
 }
+.project-title-col-2 {
+  padding: var(--padding-small);
+}
 .project-role-container {
   display: flex;
   flex-direction: row;
@@ -1270,14 +1271,12 @@ a.nav-link-primary:hover {
   margin-bottom: 1rem; /* Space below the two-column description */
 }
 .project-image-full-width {
-  padding: var(--padding-small);
 }
 
 /* Column styles for two-column and four-column layouts (mobile-first) */
 .col-2,
 .col-4 {
   width: 100%;
-  padding: var(--padding-small);
 }
 
 /* Project image styling */
@@ -1706,7 +1705,7 @@ to keep your styles reusable and consistent.
     grid-column: 2 / 3;
   }
   .about-bio {
-    font-size: 1.5rem;
+    font-size: 1rem;
     line-height: 1.4;
     font-weight: 300;
     margin-bottom: 1rem;
