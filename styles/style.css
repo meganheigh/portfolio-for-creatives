@@ -244,7 +244,7 @@ body {
 /* Make all images and SVGs scale nicely */
 img,
 svg {
-  max-width: 85%; /* Keeps the image from getting too big */
+  max-width: 100%; /* Keeps the image from getting too big */
   height: auto; /* Keeps the image’s original proportions */
   vertical-align: top; /* Removes little gaps under images (from line-height) */
   object-fit: contain; /* Optional: Makes sure the whole image fits inside its box */
@@ -894,6 +894,11 @@ a.nav-link-primary:hover {
   padding: 0 0 32px 0;
   position: relative; /* Needed to position the overlay */
 }
+.work-page-grid-item:hover {
+  box-shadow: 2px 2px 0 #0e0e0e;
+  transform: translate(2px, 2px);
+}
+
 .card-body {
   padding: 0 6%;
 }
@@ -1194,6 +1199,12 @@ a.nav-link-primary:hover {
 .project-full-width {
   width: 100%;
   margin-bottom: 2rem;
+}
+
+.dotted-divider {
+  border: none;
+  border-top: 0.15rem dashed #370217;
+  margin: 1rem 1rem;
 }
 
 /* Sidebar Styles */
@@ -1660,7 +1671,6 @@ to keep your styles reusable and consistent.
   }
 
   .section-container {
-    width: 80%; /* Adjust this width for larger screens if needed */
     flex-direction: row;
   }
 
