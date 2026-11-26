@@ -1576,7 +1576,6 @@ to keep your styles reusable and consistent.
     width: 3rem;
     /* TODO: Adjust the width of the logo on large devices here. */
   }
-
   .hero {
     min-height: 100vh;
   }
