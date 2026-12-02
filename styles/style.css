@@ -823,8 +823,6 @@ a.nav-link-primary:hover {
   margin-bottom: 1rem;
   gap: 1rem;
 }
-.section-item {
-}
 
 /* 
 
@@ -1017,6 +1015,27 @@ a.nav-link-primary:hover {
   font-size: 1.4rem;
   font-weight: 300;
   margin-bottom: 1rem;
+}
+.about-grid-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.space-between-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.icon {
+  display: flex;
+  flex-direction: row;
+  gap: var(--gap-small);
+}
+.bio-list {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
 }
 /* 
 
@@ -1268,8 +1287,6 @@ a.nav-link-primary:hover {
   gap: var(--gap-small);
   width: 100%;
   margin-bottom: 1rem; /* Space below the two-column description */
-}
-.project-image-full-width {
 }
 
 /* Column styles for two-column and four-column layouts (mobile-first) */
@@ -1531,6 +1548,13 @@ to keep your styles reusable and consistent.
     letter-spacing: 0.1rem;
   }
 
+  h4 {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.1rem;
+    margin-bottom: 0.25rem;
+  }
+
   .h1-full-width,
   .h2-full-width {
     width: 70%;
@@ -1692,6 +1716,8 @@ to keep your styles reusable and consistent.
   .about-grid {
     padding: var(--padding-jumbo);
     grid-template-rows: 1fr;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.5rem;
   }
 
   .about-grid-image {
@@ -1707,6 +1733,12 @@ to keep your styles reusable and consistent.
     line-height: 1.4;
     font-weight: 300;
     margin-bottom: 1rem;
+  }
+  .about-grid-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-top: 4.5rem;
   }
   /* ------------------------------- */
   /* 🖥️ FOOTER GRID - DESKTOP LAYOUT */
