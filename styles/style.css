@@ -1094,10 +1094,12 @@ a.nav-link-primary:hover {
   border-radius: 25px;
   align-self: center; /* Centers the button horizontally */
 }
+
 .scroll-button {
   font-family: var(--font-family-heading);
   font-weight: 300;
 }
+
 /* -------------------------------------------------------------------------- */
 /* 🌊 FULL-WIDTH BOTTOM SECTION                                               */
 /* Typically used for copyright/legal information                             */
@@ -1276,6 +1278,9 @@ a.nav-link-primary:hover {
   padding: 0.5rem 0.625rem;
   border-radius: 1.5rem;
   width: fit-content;
+}
+:hover .tag-list {
+  color: #370217;
 }
 .full-width-text {
   color: var(--color-accent-primary);
@@ -1761,7 +1766,9 @@ to keep your styles reusable and consistent.
     grid-column: 2/3;
     grid-row: 1 / 2;
   }
-
+  .footer-tagline-text {
+    font-size: 4rem;
+  }
   .footer-contact-social {
     grid-column: 3/4;
     grid-row: 1 / 2;
@@ -1807,6 +1814,9 @@ to keep your styles reusable and consistent.
   .grid {
     grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
   }
+  .footer-tagline-text {
+    font-size: 5rem;
+  }
 }
 
 /* XX-Large devices (larger desktops, 1400px and up) */
@@ -1816,6 +1826,9 @@ to keep your styles reusable and consistent.
 
   .grid {
     grid-template-columns: repeat(auto-fit, minmax(650px, 1fr));
+  }
+  .footer-tagline-text {
+    font-size: 6rem;
   }
 }
 
