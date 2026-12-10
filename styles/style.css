@@ -1263,6 +1263,7 @@ a.nav-link-primary:hover {
   padding: var(--padding-small); /* lines it up with the title and tags */
   width: 100%;
   margin-bottom: 5rem;
+  flex-wrap: wrap;
 }
 /* Container for project description */
 .project-description-container {
@@ -1295,6 +1296,7 @@ a.nav-link-primary:hover {
   gap: var(--gap-small);
   width: 100%;
   margin-bottom: 1rem; /* Space below the two-column description */
+  flex-wrap: wrap;
 }
 .highlight-primary {
   font-weight: 700;
@@ -1522,6 +1524,15 @@ to keep your styles reusable and consistent.
   .hero-headline {
     font-size: 1.5rem;
     max-width: 30ch; /* Optimal line length for readability (~40 characters) */
+  }
+  .project-description-two-column {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: var(--gap-small);
+    width: 100%;
+    margin-bottom: 1rem; /* Space below the two-column description */
+    flex-wrap: nowrap;
   }
 }
 
