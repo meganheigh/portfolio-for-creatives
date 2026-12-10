@@ -11,7 +11,7 @@
   transform: translateX(-320%) translateY(-320%) rotateZ(0);
   position: fixed;
   animation-delay: 120s;
-  z-index: 999999;
+  z-home: 999999;
   width: 5rem;
 }
 
@@ -24,7 +24,7 @@
   top: 0;
   left: 0;
   position: fixed;
-  z-index: 999;
+  z-home: 999;
   pointer-events: none;
   font-size: 6rem;
   display: none;

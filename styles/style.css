@@ -1037,6 +1037,9 @@ a.nav-link-primary:hover {
   flex-direction: column;
   flex-wrap: wrap;
 }
+.list {
+  padding-bottom: rem;
+}
 /* 
 
 ███████  ██████   ██████  ████████ ███████ ██████  
@@ -1250,7 +1253,7 @@ a.nav-link-primary:hover {
   margin-bottom: 1rem;
 }
 .project-title-col-2 {
-  padding: var(--padding-small);
+  padding-top: var(--padding-small);
 }
 .project-role-container {
   display: flex;
@@ -1293,6 +1296,9 @@ a.nav-link-primary:hover {
   width: 100%;
   margin-bottom: 1rem; /* Space below the two-column description */
 }
+.highlight-primary {
+  font-weight: 700;
+}
 
 /* Column styles for two-column and four-column layouts (mobile-first) */
 .col-2,
@@ -1307,6 +1313,9 @@ a.nav-link-primary:hover {
   align-items: center;
   justify-content: center;
   margin-bottom: 1rem;
+}
+.work-image-3 {
+  padding-top: 1rem;
 }
 /* Project details section */
 .project-details {
@@ -1371,7 +1380,7 @@ a.nav-link-primary:hover {
    Holding Page Styles
    ----------------------------------------------------------------
    Includes layout, typography, and visual effects for the demo
-   landing page (index.html).
+   landing page (home.html).
 
    Related files:
      • CSS: styles/interactive-blobs.css

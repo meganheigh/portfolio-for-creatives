@@ -81,7 +81,7 @@ Following the steps below you will be able to get the plugin up and running. If 
 
 # Public methods
 
-See the [example code here](https://github.com/arielsalminen/responsive-nav.js/blob/master/demos/public-events/index.html) for the usage.
+See the [example code here](https://github.com/arielsalminen/responsive-nav.js/blob/master/demos/public-events/home.html) for the usage.
 
 `nav.toggle();`
 
@@ -239,7 +239,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 `1.0.15` (2013-06-28) - Responsive Nav now automatically combines multiple navigations inside a container.
 
-`1.0.14` (2013-04-13) - Adds touchend listener and stopProganation + prevents ghost click from happening on some Android browsers. "tabIndex" and "debug" settings are being removed.
+`1.0.14` (2013-04-13) - Adds touchend listener and stopProganation + prevents ghost click from happening on some Android browsers. "tabhome" and "debug" settings are being removed.
 
 `v1.11` (2013-04-09) - Performance optimization, bug fixes and 6 additional usage examples
 
@@ -247,7 +247,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 `v1.05` (2013-03-31) - Adds callback functionality and removes unnecessary CSS.
 
-`v1.03` (2013-03-28) - Adds option to disable CSS3 transitions + three other options called "tabIndex", "openPos" and "jsClass".
+`v1.03` (2013-03-28) - Adds option to disable CSS3 transitions + three other options called "tabhome", "openPos" and "jsClass".
 
 `v1.00` (2013-03-25) - Release. Big thank you’s for the help go out to [@cubiq](https://twitter.com/cubiq), [@stowball](https://twitter.com/stowball), [@jcxplorer](https://twitter.com/jcxplorer) and [@vesan](https://twitter.com/vesan)!
 

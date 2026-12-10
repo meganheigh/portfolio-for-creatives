@@ -29,7 +29,7 @@
 })(this, function ($) {
   function Lightbox(options) {
     this.album = [];
-    this.currentImageIndex = void 0;
+    this.currentImagehome = void 0;
     this.init();
 
     // options
@@ -38,7 +38,7 @@
   }
 
   // Descriptions of all options available on the demo site:
-  // http://lokeshdhakar.com/projects/lightbox2/index.html#options
+  // http://lokeshdhakar.com/projects/lightbox2/home.html#options
   Lightbox.defaults = {
     albumLabel: "Image %1 of %2",
     alwaysShowNavOnTouchDevices: false,
@@ -92,7 +92,7 @@
       function (event) {
         self.start($(event.currentTarget));
         return false;
-      }
+      },
     );
   };
 
@@ -106,7 +106,7 @@
     var self = this;
 
     // The two root notes generated, #lightboxOverlay and #lightbox are given
-    // tabindex attrs so they are focusable. We attach our keyboard event
+    // tabhome attrs so they are focusable. We attach our keyboard event
     // listeners to these two elements, and not the document. Clicking anywhere
     // while Lightbox is opened will keep the focus on or inside one of these
     // two elements.
@@ -117,7 +117,7 @@
     //
     // Github issue: https://github.com/lokesh/lightbox2/issues/663
     $(
-      '<div id="lightboxOverlay" tabindex="-1" class="lightboxOverlay"></div><div id="lightbox" tabindex="-1" class="lightbox"><div class="lb-outerContainer"><div class="lb-container"><img class="lb-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt=""/><div class="lb-nav"><a class="lb-prev" role="button" tabindex="0" aria-label="Previous image" href="" ></a><a class="lb-next" role="button" tabindex="0" aria-label="Next image" href="" ></a></div><div class="lb-loader"><a class="lb-cancel" role="button" tabindex="0"></a></div></div></div><div class="lb-dataContainer"><div class="lb-data"><div class="lb-details"><span class="lb-caption"></span><span class="lb-number"></span></div><div class="lb-closeContainer"><a class="lb-close" role="button" tabindex="0"></a></div></div></div></div>'
+      '<div id="lightboxOverlay" tabhome="-1" class="lightboxOverlay"></div><div id="lightbox" tabhome="-1" class="lightbox"><div class="lb-outerContainer"><div class="lb-container"><img class="lb-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt=""/><div class="lb-nav"><a class="lb-prev" role="button" tabhome="0" aria-label="Previous image" href="" ></a><a class="lb-next" role="button" tabhome="0" aria-label="Next image" href="" ></a></div><div class="lb-loader"><a class="lb-cancel" role="button" tabhome="0"></a></div></div></div><div class="lb-dataContainer"><div class="lb-data"><div class="lb-details"><span class="lb-caption"></span><span class="lb-number"></span></div><div class="lb-closeContainer"><a class="lb-close" role="button" tabhome="0"></a></div></div></div></div>',
     ).appendTo($("body"));
 
     // Cache jQuery objects
@@ -163,19 +163,19 @@
     });
 
     this.$lightbox.find(".lb-prev").on("click", function () {
-      if (self.currentImageIndex === 0) {
+      if (self.currentImagehome === 0) {
         self.changeImage(self.album.length - 1);
       } else {
-        self.changeImage(self.currentImageIndex - 1);
+        self.changeImage(self.currentImagehome - 1);
       }
       return false;
     });
 
     this.$lightbox.find(".lb-next").on("click", function () {
-      if (self.currentImageIndex === self.album.length - 1) {
+      if (self.currentImagehome === self.album.length - 1) {
         self.changeImage(0);
       } else {
-        self.changeImage(self.currentImageIndex + 1);
+        self.changeImage(self.currentImagehome + 1);
       }
       return false;
     });
@@ -202,7 +202,7 @@
             function () {
               this.$nav.css("pointer-events", "auto");
             }.bind(self),
-            0
+            0,
           );
         });
       }
@@ -248,7 +248,7 @@
 
     if (dataLightboxValue) {
       $links = $(
-        $link.prop("tagName") + '[data-lightbox="' + dataLightboxValue + '"]'
+        $link.prop("tagName") + '[data-lightbox="' + dataLightboxValue + '"]',
       );
       for (var i = 0; i < $links.length; i = ++i) {
         addToAlbum($($links[i]));
@@ -305,7 +305,7 @@
     $(".lb-loader").fadeIn("slow");
     this.$lightbox
       .find(
-        ".lb-image, .lb-nav, .lb-prev, .lb-next, .lb-dataContainer, .lb-numbers, .lb-caption"
+        ".lb-image, .lb-nav, .lb-prev, .lb-next, .lb-dataContainer, .lb-numbers, .lb-caption",
       )
       .hide();
     this.$outerContainer.addClass("animating");
@@ -402,7 +402,7 @@
             imageWidth = maxImageWidth;
             imageHeight = parseInt(
               preloader.height / (preloader.width / imageWidth),
-              10
+              10,
             );
             $image.width(imageWidth);
             $image.height(imageHeight);
@@ -410,7 +410,7 @@
             imageHeight = maxImageHeight;
             imageWidth = parseInt(
               preloader.width / (preloader.height / imageHeight),
-              10
+              10,
             );
             $image.width(imageWidth);
             $image.height(imageHeight);
@@ -423,7 +423,7 @@
 
     // Preload image before showing
     preloader.src = this.album[imageNumber].link;
-    this.currentImageIndex = imageNumber;
+    this.currentImagehome = imageNumber;
   };
 
   // Stretch overlay to fit the viewport
@@ -482,7 +482,7 @@
         "swing",
         function () {
           postResize();
-        }
+        },
       );
     } else {
       postResize();
@@ -520,13 +520,13 @@
         }
         this.$lightbox.find(".lb-prev, .lb-next").show();
       } else {
-        if (this.currentImageIndex > 0) {
+        if (this.currentImagehome > 0) {
           this.$lightbox.find(".lb-prev").show();
           if (alwaysShowNav) {
             this.$lightbox.find(".lb-prev").css("opacity", "1");
           }
         }
-        if (this.currentImageIndex < this.album.length - 1) {
+        if (this.currentImagehome < this.album.length - 1) {
           this.$lightbox.find(".lb-next").show();
           if (alwaysShowNav) {
             this.$lightbox.find(".lb-next").css("opacity", "1");
@@ -543,22 +543,22 @@
     // Enable anchor clicks in the injected caption html.
     // Thanks Nate Wright for the fix. @https://github.com/NateWr
     if (
-      typeof this.album[this.currentImageIndex].title !== "undefined" &&
-      this.album[this.currentImageIndex].title !== ""
+      typeof this.album[this.currentImagehome].title !== "undefined" &&
+      this.album[this.currentImagehome].title !== ""
     ) {
       var $caption = this.$lightbox.find(".lb-caption");
       if (this.options.sanitizeTitle) {
-        $caption.text(this.album[this.currentImageIndex].title);
+        $caption.text(this.album[this.currentImagehome].title);
       } else {
-        $caption.html(this.album[this.currentImageIndex].title);
+        $caption.html(this.album[this.currentImagehome].title);
       }
       $caption.fadeIn("fast");
     }
 
     if (this.album.length > 1 && this.options.showImageNumberLabel) {
       var labelText = this.imageCountLabel(
-        this.currentImageIndex + 1,
-        this.album.length
+        this.currentImagehome + 1,
+        this.album.length,
       );
       this.$lightbox.find(".lb-number").text(labelText).fadeIn("fast");
     } else {
@@ -576,13 +576,13 @@
 
   // Preload previous and next images in set.
   Lightbox.prototype.preloadNeighboringImages = function () {
-    if (this.album.length > this.currentImageIndex + 1) {
+    if (this.album.length > this.currentImagehome + 1) {
       var preloadNext = new Image();
-      preloadNext.src = this.album[this.currentImageIndex + 1].link;
+      preloadNext.src = this.album[this.currentImagehome + 1].link;
     }
-    if (this.currentImageIndex > 0) {
+    if (this.currentImagehome > 0) {
       var preloadPrev = new Image();
-      preloadPrev.src = this.album[this.currentImageIndex - 1].link;
+      preloadPrev.src = this.album[this.currentImagehome - 1].link;
     }
   };
 
@@ -607,14 +607,14 @@
       event.stopPropagation();
       this.end();
     } else if (keycode === KEYCODE_LEFTARROW) {
-      if (this.currentImageIndex !== 0) {
-        this.changeImage(this.currentImageIndex - 1);
+      if (this.currentImagehome !== 0) {
+        this.changeImage(this.currentImagehome - 1);
       } else if (this.options.wrapAround && this.album.length > 1) {
         this.changeImage(this.album.length - 1);
       }
     } else if (keycode === KEYCODE_RIGHTARROW) {
-      if (this.currentImageIndex !== this.album.length - 1) {
-        this.changeImage(this.currentImageIndex + 1);
+      if (this.currentImagehome !== this.album.length - 1) {
+        this.changeImage(this.currentImagehome + 1);
       } else if (this.options.wrapAround && this.album.length > 1) {
         this.changeImage(0);
       }

@@ -55,7 +55,7 @@
 
   var push = arr.push;
 
-  var indexOf = arr.indexOf;
+  var homeOf = arr.homeOf;
 
   var class2type = {};
 
@@ -196,7 +196,7 @@
       return this.pushStack(
         jQuery.map(this, function (elem, i) {
           return callback.call(elem, i, elem);
-        })
+        }),
       );
     },
 
@@ -216,7 +216,7 @@
       return this.pushStack(
         jQuery.grep(this, function (_elem, i) {
           return (i + 1) % 2;
-        })
+        }),
       );
     },
 
@@ -224,7 +224,7 @@
       return this.pushStack(
         jQuery.grep(this, function (_elem, i) {
           return i % 2;
-        })
+        }),
       );
     },
 
@@ -442,7 +442,7 @@
     },
 
     inArray: function (elem, arr, i) {
-      return arr == null ? -1 : indexOf.call(arr, elem, i);
+      return arr == null ? -1 : homeOf.call(arr, elem, i);
     },
 
     isXMLDoc: function (elem) {
@@ -452,7 +452,7 @@
       // Assume HTML when documentElement doesn't yet exist, such as inside
       // document fragments.
       return !rhtmlSuffix.test(
-        namespace || (docElem && docElem.nodeName) || "HTML"
+        namespace || (docElem && docElem.nodeName) || "HTML",
       );
     },
 
@@ -539,11 +539,11 @@
   // Populate the class2type map
   jQuery.each(
     "Boolean Number String Function Array Date RegExp Object Error Symbol".split(
-      " "
+      " ",
     ),
     function (_i, name) {
       class2type["[object " + name + "]"] = name.toLowerCase();
-    }
+    },
   );
 
   function isArrayLike(obj) {
@@ -578,7 +578,7 @@
 
   var rtrimCSS = new RegExp(
     "^" + whitespace + "+|((?:^|[^\\\\])(?:\\\\.)*)" + whitespace + "+$",
-    "g"
+    "g",
   );
 
   // Note: an element does not contain itself
@@ -699,7 +699,7 @@
       rwhitespace = new RegExp(whitespace + "+", "g"),
       rcomma = new RegExp("^" + whitespace + "*," + whitespace + "*"),
       rleadingCombinator = new RegExp(
-        "^" + whitespace + "*([>+~]|" + whitespace + ")" + whitespace + "*"
+        "^" + whitespace + "*([>+~]|" + whitespace + ")" + whitespace + "*",
       ),
       rdescend = new RegExp(whitespace + "|>"),
       rpseudo = new RegExp(pseudos),
@@ -720,7 +720,7 @@
             "*(\\d+)|))" +
             whitespace +
             "*\\)|)",
-          "i"
+          "i",
         ),
         bool: new RegExp("^(?:" + booleans + ")$", "i"),
 
@@ -734,7 +734,7 @@
             "*((?:-\\d)?\\d*)" +
             whitespace +
             "*\\)|)(?=[^-]|$)",
-          "i"
+          "i",
         ),
       },
       rinputs = /^(?:input|select|textarea|button)$/i,
@@ -746,7 +746,7 @@
       // https://www.w3.org/TR/CSS21/syndata.html#escaped-characters
       runescape = new RegExp(
         "\\\\[\\da-fA-F]{1,6}" + whitespace + "?|\\\\([^\\r\\n\\f])",
-        "g"
+        "g",
       ),
       funescape = function (escape, nonHex) {
         var high = "0x" + escape.slice(1) - 0x10000;
@@ -775,7 +775,7 @@
         function (elem) {
           return elem.disabled === true && nodeName(elem, "fieldset");
         },
-        { dir: "parentNode", next: "legend" }
+        { dir: "parentNode", next: "legend" },
       );
 
     // Support: IE <=9 only
@@ -791,7 +791,7 @@
     try {
       push.apply(
         (arr = slice.call(preferredDoc.childNodes)),
-        preferredDoc.childNodes
+        preferredDoc.childNodes,
       );
 
       // Support: Android <=4.0
@@ -1086,12 +1086,12 @@
         argument = +argument;
         return markFunction(function (seed, matches) {
           var j,
-            matchIndexes = fn([], seed.length, argument),
-            i = matchIndexes.length;
+            matchhomees = fn([], seed.length, argument),
+            i = matchhomees.length;
 
-          // Match elements found at the specified indexes
+          // Match elements found at the specified homees
           while (i--) {
-            if (seed[(j = matchIndexes[i])]) {
+            if (seed[(j = matchhomees[i])]) {
               seed[j] = !(matches[j] = seed[j]);
             }
           }
@@ -1362,7 +1362,7 @@
               whitespace +
               "*=" +
               whitespace +
-              "*(?:''|\"\")"
+              "*(?:''|\"\")",
           );
         }
       });
@@ -1437,7 +1437,7 @@
 
           // Maintain original order
           return sortInput
-            ? indexOf.call(sortInput, a) - indexOf.call(sortInput, b)
+            ? homeOf.call(sortInput, a) - homeOf.call(sortInput, b)
             : 0;
         }
 
@@ -1587,7 +1587,7 @@
           // Move the given value to match[3] whether quoted or unquoted
           match[3] = (match[3] || match[4] || match[5] || "").replace(
             runescape,
-            funescape
+            funescape,
           );
 
           if (match[2] === "~=") {
@@ -1651,9 +1651,9 @@
             (excess = tokenize(unquoted, true)) &&
             // advance to the next closing parenthesis
             (excess =
-              unquoted.indexOf(")", unquoted.length - excess) - unquoted.length)
+              unquoted.homeOf(")", unquoted.length - excess) - unquoted.length)
           ) {
-            // excess is a negative index
+            // excess is a negative home
             match[0] = match[0].slice(0, excess);
             match[2] = unquoted.slice(0, excess);
           }
@@ -1683,14 +1683,14 @@
           return (
             pattern ||
             ((pattern = new RegExp(
-              "(^|" + whitespace + ")" + className + "(" + whitespace + "|$)"
+              "(^|" + whitespace + ")" + className + "(" + whitespace + "|$)",
             )) &&
               classCache(className, function (elem) {
                 return pattern.test(
                   (typeof elem.className === "string" && elem.className) ||
                     (typeof elem.getAttribute !== "undefined" &&
                       elem.getAttribute("class")) ||
-                    ""
+                    "",
                 );
               }))
           );
@@ -1716,17 +1716,17 @@
               return result !== check;
             }
             if (operator === "^=") {
-              return check && result.indexOf(check) === 0;
+              return check && result.homeOf(check) === 0;
             }
             if (operator === "*=") {
-              return check && result.indexOf(check) > -1;
+              return check && result.homeOf(check) > -1;
             }
             if (operator === "$=") {
               return check && result.slice(-check.length) === check;
             }
             if (operator === "~=") {
               return (
-                (" " + result.replace(rwhitespace, " ") + " ").indexOf(check) >
+                (" " + result.replace(rwhitespace, " ") + " ").homeOf(check) >
                 -1
               );
             }
@@ -1755,7 +1755,7 @@
                 var cache,
                   outerCache,
                   node,
-                  nodeIndex,
+                  nodehome,
                   start,
                   dir = simple !== forward ? "nextSibling" : "previousSibling",
                   parent = elem.parentNode,
@@ -1786,33 +1786,33 @@
 
                   // non-xml :nth-child(...) stores cache data on `parent`
                   if (forward && useCache) {
-                    // Seek `elem` from a previously-cached index
+                    // Seek `elem` from a previously-cached home
                     outerCache = parent[expando] || (parent[expando] = {});
                     cache = outerCache[type] || [];
-                    nodeIndex = cache[0] === dirruns && cache[1];
-                    diff = nodeIndex && cache[2];
-                    node = nodeIndex && parent.childNodes[nodeIndex];
+                    nodehome = cache[0] === dirruns && cache[1];
+                    diff = nodehome && cache[2];
+                    node = nodehome && parent.childNodes[nodehome];
 
                     while (
                       (node =
-                        (++nodeIndex && node && node[dir]) ||
+                        (++nodehome && node && node[dir]) ||
                         // Fallback to seeking `elem` from the start
-                        (diff = nodeIndex = 0) ||
+                        (diff = nodehome = 0) ||
                         start.pop())
                     ) {
-                      // When found, cache indexes on `parent` and break
+                      // When found, cache homees on `parent` and break
                       if (node.nodeType === 1 && ++diff && node === elem) {
-                        outerCache[type] = [dirruns, nodeIndex, diff];
+                        outerCache[type] = [dirruns, nodehome, diff];
                         break;
                       }
                     }
                   } else {
-                    // Use previously-cached element index if available
+                    // Use previously-cached element home if available
                     if (useCache) {
                       outerCache = elem[expando] || (elem[expando] = {});
                       cache = outerCache[type] || [];
-                      nodeIndex = cache[0] === dirruns && cache[1];
-                      diff = nodeIndex;
+                      nodehome = cache[0] === dirruns && cache[1];
+                      diff = nodehome;
                     }
 
                     // xml :nth-child(...)
@@ -1821,8 +1821,8 @@
                       // Use the same loop as above to seek `elem` from the start
                       while (
                         (node =
-                          (++nodeIndex && node && node[dir]) ||
-                          (diff = nodeIndex = 0) ||
+                          (++nodehome && node && node[dir]) ||
+                          (diff = nodehome = 0) ||
                           start.pop())
                       ) {
                         if (
@@ -1831,7 +1831,7 @@
                             : node.nodeType === 1) &&
                           ++diff
                         ) {
-                          // Cache the index of each encountered element
+                          // Cache the home of each encountered element
                           if (useCache) {
                             outerCache = node[expando] || (node[expando] = {});
                             outerCache[type] = [dirruns, diff];
@@ -1881,7 +1881,7 @@
                     matched = fn(seed, argument),
                     i = matched.length;
                   while (i--) {
-                    idx = indexOf.call(seed, matched[i]);
+                    idx = homeOf.call(seed, matched[i]);
                     seed[idx] = !(matches[idx] = matched[i]);
                   }
                 })
@@ -1937,7 +1937,7 @@
         contains: markFunction(function (text) {
           text = text.replace(runescape, funescape);
           return function (elem) {
-            return (elem.textContent || jQuery.text(elem)).indexOf(text) > -1;
+            return (elem.textContent || jQuery.text(elem)).homeOf(text) > -1;
           };
         }),
 
@@ -1963,7 +1963,7 @@
                   : elem.getAttribute("xml:lang") || elem.getAttribute("lang"))
               ) {
                 elemLang = elemLang.toLowerCase();
-                return elemLang === lang || elemLang.indexOf(lang + "-") === 0;
+                return elemLang === lang || elemLang.homeOf(lang + "-") === 0;
               }
             } while ((elem = elem.parentNode) && elem.nodeType === 1);
             return false;
@@ -1984,7 +1984,7 @@
           return (
             elem === safeActiveElement() &&
             document.hasFocus() &&
-            !!(elem.type || elem.href || ~elem.tabIndex)
+            !!(elem.type || elem.href || ~elem.tabhome)
           );
         },
 
@@ -2003,12 +2003,12 @@
 
         selected: function (elem) {
           // Support: IE <=11+
-          // Accessing the selectedIndex property
+          // Accessing the selectedhome property
           // forces the browser to treat the default option as
           // selected when in an optgroup.
           if (elem.parentNode) {
             // eslint-disable-next-line no-unused-expressions
-            elem.parentNode.selectedIndex;
+            elem.parentNode.selectedhome;
           }
 
           return elem.selected === true;
@@ -2066,31 +2066,31 @@
           return [0];
         }),
 
-        last: createPositionalPseudo(function (_matchIndexes, length) {
+        last: createPositionalPseudo(function (_matchhomees, length) {
           return [length - 1];
         }),
 
-        eq: createPositionalPseudo(function (_matchIndexes, length, argument) {
+        eq: createPositionalPseudo(function (_matchhomees, length, argument) {
           return [argument < 0 ? argument + length : argument];
         }),
 
-        even: createPositionalPseudo(function (matchIndexes, length) {
+        even: createPositionalPseudo(function (matchhomees, length) {
           var i = 0;
           for (; i < length; i += 2) {
-            matchIndexes.push(i);
+            matchhomees.push(i);
           }
-          return matchIndexes;
+          return matchhomees;
         }),
 
-        odd: createPositionalPseudo(function (matchIndexes, length) {
+        odd: createPositionalPseudo(function (matchhomees, length) {
           var i = 1;
           for (; i < length; i += 2) {
-            matchIndexes.push(i);
+            matchhomees.push(i);
           }
-          return matchIndexes;
+          return matchhomees;
         }),
 
-        lt: createPositionalPseudo(function (matchIndexes, length, argument) {
+        lt: createPositionalPseudo(function (matchhomees, length, argument) {
           var i;
 
           if (argument < 0) {
@@ -2102,17 +2102,17 @@
           }
 
           for (; --i >= 0; ) {
-            matchIndexes.push(i);
+            matchhomees.push(i);
           }
-          return matchIndexes;
+          return matchhomees;
         }),
 
-        gt: createPositionalPseudo(function (matchIndexes, length, argument) {
+        gt: createPositionalPseudo(function (matchhomees, length, argument) {
           var i = argument < 0 ? argument + length : argument;
           for (; ++i < length; ) {
-            matchIndexes.push(i);
+            matchhomees.push(i);
           }
-          return matchIndexes;
+          return matchhomees;
         }),
       },
     };
@@ -2336,7 +2336,7 @@
       matcher,
       postFilter,
       postFinder,
-      postSelector
+      postSelector,
     ) {
       if (postFilter && !postFilter[expando]) {
         postFilter = setMatcher(postFilter);
@@ -2358,7 +2358,7 @@
             multipleContexts(
               selector || "*",
               context.nodeType ? [context] : context,
-              []
+              [],
             ),
           // Prefilter to get matcher input, preserving a map for seed-results synchronization
           matcherIn =
@@ -2416,7 +2416,7 @@
             while (i--) {
               if (
                 (elem = matcherOut[i]) &&
-                (temp = postFinder ? indexOf.call(seed, elem) : preMap[i]) > -1
+                (temp = postFinder ? homeOf.call(seed, elem) : preMap[i]) > -1
               ) {
                 seed[temp] = !(results[temp] = elem);
               }
@@ -2428,7 +2428,7 @@
           matcherOut = condense(
             matcherOut === results
               ? matcherOut.splice(preexisting, matcherOut.length)
-              : matcherOut
+              : matcherOut,
           );
           if (postFinder) {
             postFinder(null, results, matcherOut, xml);
@@ -2453,14 +2453,14 @@
             return elem === checkContext;
           },
           implicitRelative,
-          true
+          true,
         ),
         matchAnyContext = addCombinator(
           function (elem) {
-            return indexOf.call(checkContext, elem) > -1;
+            return homeOf.call(checkContext, elem) > -1;
           },
           implicitRelative,
-          true
+          true,
         ),
         matchers = [
           function (elem, context, xml) {
@@ -2503,12 +2503,12 @@
                   // If the preceding token was a descendant combinator, insert an implicit any-element `*`
                   tokens
                     .slice(0, i - 1)
-                    .concat({ value: tokens[i - 2].type === " " ? "*" : "" })
+                    .concat({ value: tokens[i - 2].type === " " ? "*" : "" }),
                 ).replace(rtrimCSS, "$1"),
               matcher,
               i < j && matcherFromTokens(tokens.slice(i, j)),
               j < len && matcherFromTokens((tokens = tokens.slice(j))),
-              j < len && toSelector(tokens)
+              j < len && toSelector(tokens),
             );
           }
           matchers.push(matcher);
@@ -2613,7 +2613,7 @@
                 }
               }
 
-              // Discard index placeholder values to get only actual matches
+              // Discard home placeholder values to get only actual matches
               setMatched = condense(setMatched);
             }
 
@@ -2667,7 +2667,7 @@
         // Cache the compiled function
         cached = compilerCache(
           selector,
-          matcherFromGroupMatchers(elementMatchers, setMatchers)
+          matcherFromGroupMatchers(elementMatchers, setMatchers),
         );
 
         // Save selector and tokenization
@@ -2710,7 +2710,7 @@
         ) {
           context = (Expr.find.ID(
             token.matches[0].replace(runescape, funescape),
-            context
+            context,
           ) || [])[0];
           if (!context) {
             return results;
@@ -2739,7 +2739,7 @@
                 token.matches[0].replace(runescape, funescape),
                 (rsibling.test(tokens[0].type) &&
                   testContext(context.parentNode)) ||
-                  context
+                  context,
               ))
             ) {
               // If seed is empty or no tokens remain, we can return early
@@ -2758,9 +2758,15 @@
 
       // Compile and execute a filtering function if one is not provided
       // Provide `match` to avoid retokenization if we modified the selector above
-      (
-        compiled || compile(selector, match)
-      )(seed, context, !documentIsHTML, results, !context || (rsibling.test(selector) && testContext(context.parentNode)) || context);
+      (compiled || compile(selector, match))(
+        seed,
+        context,
+        !documentIsHTML,
+        results,
+        !context ||
+          (rsibling.test(selector) && testContext(context.parentNode)) ||
+          context,
+      );
       return results;
     }
 
@@ -2853,7 +2859,7 @@
     // Arraylike of elements (jQuery, arguments, Array)
     if (typeof qualifier !== "string") {
       return jQuery.grep(elements, function (elem) {
-        return indexOf.call(qualifier, elem) > -1 !== not;
+        return homeOf.call(qualifier, elem) > -1 !== not;
       });
     }
 
@@ -2876,7 +2882,7 @@
       expr,
       jQuery.grep(elems, function (elem) {
         return elem.nodeType === 1;
-      })
+      }),
     );
   };
 
@@ -2895,7 +2901,7 @@
                 return true;
               }
             }
-          })
+          }),
         );
       }
 
@@ -2922,7 +2928,7 @@
         typeof selector === "string" && rneedsContext.test(selector)
           ? jQuery(selector)
           : selector || [],
-        false
+        false,
       ).length;
     },
   });
@@ -2976,8 +2982,8 @@
                 context && context.nodeType
                   ? context.ownerDocument || context
                   : document,
-                true
-              )
+                true,
+              ),
             );
 
             // HANDLE: $(html, props)
@@ -3081,7 +3087,7 @@
             if (
               cur.nodeType < 11 &&
               (targets
-                ? targets.index(cur) > -1
+                ? targets.home(cur) > -1
                 : // Don't pass non-elements to jQuery#find
                   cur.nodeType === 1 &&
                   jQuery.find.matchesSelector(cur, selectors))
@@ -3094,42 +3100,42 @@
       }
 
       return this.pushStack(
-        matched.length > 1 ? jQuery.uniqueSort(matched) : matched
+        matched.length > 1 ? jQuery.uniqueSort(matched) : matched,
       );
     },
 
     // Determine the position of an element within the set
-    index: function (elem) {
-      // No argument, return index in parent
+    home: function (elem) {
+      // No argument, return home in parent
       if (!elem) {
         return this[0] && this[0].parentNode
           ? this.first().prevAll().length
           : -1;
       }
 
-      // Index in selector
+      // home in selector
       if (typeof elem === "string") {
-        return indexOf.call(jQuery(elem), this[0]);
+        return homeOf.call(jQuery(elem), this[0]);
       }
 
       // Locate the position of the desired element
-      return indexOf.call(
+      return homeOf.call(
         this,
 
         // If it receives a jQuery object, the first element is used
-        elem.jquery ? elem[0] : elem
+        elem.jquery ? elem[0] : elem,
       );
     },
 
     add: function (selector, context) {
       return this.pushStack(
-        jQuery.uniqueSort(jQuery.merge(this.get(), jQuery(selector, context)))
+        jQuery.uniqueSort(jQuery.merge(this.get(), jQuery(selector, context))),
       );
     },
 
     addBack: function (selector) {
       return this.add(
-        selector == null ? this.prevObject : this.prevObject.filter(selector)
+        selector == null ? this.prevObject : this.prevObject.filter(selector),
       );
     },
   });
@@ -3222,7 +3228,7 @@
 
         return this.pushStack(matched);
       };
-    }
+    },
   );
   var rnothtmlwhite = /[^\x20\t\r\n\f]+/g;
 
@@ -3277,26 +3283,26 @@
       list = [],
       // Queue of execution data for repeatable lists
       queue = [],
-      // Index of currently firing callback (modified by add/remove as needed)
-      firingIndex = -1,
+      // home of currently firing callback (modified by add/remove as needed)
+      firinghome = -1,
       // Fire callbacks
       fire = function () {
         // Enforce single-firing
         locked = locked || options.once;
 
         // Execute callbacks for all pending executions,
-        // respecting firingIndex overrides and runtime changes
+        // respecting firinghome overrides and runtime changes
         fired = firing = true;
-        for (; queue.length; firingIndex = -1) {
+        for (; queue.length; firinghome = -1) {
           memory = queue.shift();
-          while (++firingIndex < list.length) {
+          while (++firinghome < list.length) {
             // Run callback and check for early termination
             if (
-              list[firingIndex].apply(memory[0], memory[1]) === false &&
+              list[firinghome].apply(memory[0], memory[1]) === false &&
               options.stopOnFalse
             ) {
               // Jump to end and forget the data so .add doesn't re-fire
-              firingIndex = list.length;
+              firinghome = list.length;
               memory = false;
             }
           }
@@ -3328,7 +3334,7 @@
           if (list) {
             // If we have memory from a past run, we should fire after adding
             if (memory && !firing) {
-              firingIndex = list.length - 1;
+              firinghome = list.length - 1;
               queue.push(memory);
             }
 
@@ -3355,13 +3361,13 @@
         // Remove a callback from the list
         remove: function () {
           jQuery.each(arguments, function (_, arg) {
-            var index;
-            while ((index = jQuery.inArray(arg, list, index)) > -1) {
-              list.splice(index, 1);
+            var home;
+            while ((home = jQuery.inArray(arg, list, home)) > -1) {
+              list.splice(home, 1);
 
-              // Handle firing indexes
-              if (index <= firingIndex) {
-                firingIndex--;
+              // Handle firing homees
+              if (home <= firinghome) {
+                firinghome--;
               }
             }
           });
@@ -3477,7 +3483,7 @@
     Deferred: function (func) {
       var tuples = [
           // action, add listener, callbacks,
-          // ... .then handlers, argument index, [final state]
+          // ... .then handlers, argument home, [final state]
           [
             "notify",
             "progress",
@@ -3539,7 +3545,7 @@
                     } else {
                       newDefer[tuple[0] + "With"](
                         this,
-                        fn ? [returned] : arguments
+                        fn ? [returned] : arguments,
                       );
                     }
                   });
@@ -3592,7 +3598,7 @@
                         then.call(
                           returned,
                           resolve(maxDepth, deferred, Identity, special),
-                          resolve(maxDepth, deferred, Thrower, special)
+                          resolve(maxDepth, deferred, Thrower, special),
                         );
 
                         // Normal processors (resolve) also hook into progress
@@ -3608,8 +3614,8 @@
                             maxDepth,
                             deferred,
                             Identity,
-                            deferred.notifyWith
-                          )
+                            deferred.notifyWith,
+                          ),
                         );
                       }
 
@@ -3686,8 +3692,8 @@
                     0,
                     newDefer,
                     isFunction(onProgress) ? onProgress : Identity,
-                    newDefer.notifyWith
-                  )
+                    newDefer.notifyWith,
+                  ),
                 );
 
                 // fulfilled_handlers.add( ... )
@@ -3695,8 +3701,8 @@
                   resolve(
                     0,
                     newDefer,
-                    isFunction(onFulfilled) ? onFulfilled : Identity
-                  )
+                    isFunction(onFulfilled) ? onFulfilled : Identity,
+                  ),
                 );
 
                 // rejected_handlers.add( ... )
@@ -3704,8 +3710,8 @@
                   resolve(
                     0,
                     newDefer,
-                    isFunction(onRejected) ? onRejected : Thrower
-                  )
+                    isFunction(onRejected) ? onRejected : Thrower,
+                  ),
                 );
               })
               .promise();
@@ -3750,7 +3756,7 @@
             tuples[0][2].lock,
 
             // progress_handlers.lock
-            tuples[0][3].lock
+            tuples[0][3].lock,
           );
         }
 
@@ -3765,7 +3771,7 @@
         deferred[tuple[0]] = function () {
           deferred[tuple[0] + "With"](
             this === deferred ? undefined : this,
-            arguments
+            arguments,
           );
           return this;
         };
@@ -3817,7 +3823,7 @@
           singleValue,
           primary.done(updateFunc(i)).resolve,
           primary.reject,
-          !remaining
+          !remaining,
         );
 
         // Use .then() to unwrap secondary thenables (cf. gh-3000)
@@ -3857,7 +3863,7 @@
       window.console.warn(
         "jQuery.Deferred exception: " + error.message,
         error.stack,
-        asyncError
+        asyncError,
       );
     }
   };
@@ -3982,7 +3988,7 @@
           fn(
             elems[i],
             key,
-            raw ? value : value.call(elems[i], i, fn(elems[i], key))
+            raw ? value : value.call(elems[i], i, fn(elems[i], key)),
           );
         }
       }
@@ -4274,7 +4280,7 @@
               // The attrs elements can be null (trac-14894)
               if (attrs[i]) {
                 name = attrs[i].name;
-                if (name.indexOf("data-") === 0) {
+                if (name.homeOf("data-") === 0) {
                   name = camelCase(name.slice(5));
                   dataAttr(elem, name, data[name]);
                 }
@@ -4333,7 +4339,7 @@
         value,
         arguments.length > 1,
         null,
-        true
+        true,
       );
     },
 
@@ -4619,12 +4625,12 @@
     var display,
       elem,
       values = [],
-      index = 0,
+      home = 0,
       length = elements.length;
 
     // Determine new display value for elements that need to change
-    for (; index < length; index++) {
-      elem = elements[index];
+    for (; home < length; home++) {
+      elem = elements[home];
       if (!elem.style) {
         continue;
       }
@@ -4635,17 +4641,17 @@
         // check is required in this first loop unless we have a nonempty display value (either
         // inline or about-to-be-restored)
         if (display === "none") {
-          values[index] = dataPriv.get(elem, "display") || null;
-          if (!values[index]) {
+          values[home] = dataPriv.get(elem, "display") || null;
+          if (!values[home]) {
             elem.style.display = "";
           }
         }
         if (elem.style.display === "" && isHiddenWithinTree(elem)) {
-          values[index] = getDefaultDisplay(elem);
+          values[home] = getDefaultDisplay(elem);
         }
       } else {
         if (display !== "none") {
-          values[index] = "none";
+          values[home] = "none";
 
           // Remember what we're overwriting
           dataPriv.set(elem, "display", display);
@@ -4654,9 +4660,9 @@
     }
 
     // Set the display of the elements in a second loop to avoid constant reflow
-    for (index = 0; index < length; index++) {
-      if (values[index] != null) {
-        elements[index].style.display = values[index];
+    for (home = 0; home < length; home++) {
+      if (values[home] != null) {
+        elements[home].style.display = values[home];
       }
     }
 
@@ -4779,7 +4785,7 @@
       dataPriv.set(
         elems[i],
         "globalEval",
-        !refElements || dataPriv.get(refElements[i], "globalEval")
+        !refElements || dataPriv.get(refElements[i], "globalEval"),
       );
     }
   }
@@ -5036,7 +5042,7 @@
               selector && jQuery.expr.match.needsContext.test(selector),
             namespace: namespaces.join("."),
           },
-          handleObjIn
+          handleObjIn,
         );
 
         // Init the event handler queue if we're the first
@@ -5279,7 +5285,7 @@
 
               if (matchedSelectors[sel] === undefined) {
                 matchedSelectors[sel] = handleObj.needsContext
-                  ? jQuery(sel, this).index(cur) > -1
+                  ? jQuery(sel, this).home(cur) > -1
                   : jQuery.find(sel, this, null, [cur]).length;
               }
               if (matchedSelectors[sel]) {
@@ -5468,7 +5474,7 @@
           dataPriv.set(
             this,
             type,
-            jQuery.event.trigger(saved[0], saved.slice(1), this)
+            jQuery.event.trigger(saved[0], saved.slice(1), this),
           );
 
           // Abort handling of the native event by all jQuery handlers while allowing
@@ -5617,7 +5623,7 @@
       touches: true,
       which: true,
     },
-    jQuery.event.addProp
+    jQuery.event.addProp,
   );
 
   jQuery.each(
@@ -5656,7 +5662,7 @@
           jQuery.event.simulate(
             delegateType,
             nativeEvent.target,
-            jQuery.event.fix(nativeEvent)
+            jQuery.event.fix(nativeEvent),
           );
         }
       }
@@ -5770,7 +5776,7 @@
           }
         },
       };
-    }
+    },
   );
 
   // Create mouseenter/leave events using mouseover/out and event-time checks
@@ -5812,7 +5818,7 @@
           return ret;
         },
       };
-    }
+    },
   );
 
   jQuery.fn.extend({
@@ -5832,7 +5838,7 @@
             ? handleObj.origType + "." + handleObj.namespace
             : handleObj.origType,
           handleObj.selector,
-          handleObj.handler
+          handleObj.handler,
         );
         return this;
       }
@@ -5962,10 +5968,10 @@
         !support.checkClone &&
         rchecked.test(value))
     ) {
-      return collection.each(function (index) {
-        var self = collection.eq(index);
+      return collection.each(function (home) {
+        var self = collection.eq(home);
         if (valueIsFunction) {
-          args[0] = value.call(this, index, self.html());
+          args[0] = value.call(this, home, self.html());
         }
         domManip(self, args, callback, ignored);
       });
@@ -5977,7 +5983,7 @@
         collection[0].ownerDocument,
         false,
         collection,
-        ignored
+        ignored,
       );
       first = fragment.firstChild;
 
@@ -6032,7 +6038,7 @@
                     {
                       nonce: node.nonce || node.getAttribute("nonce"),
                     },
-                    doc
+                    doc,
                   );
                 }
               } else {
@@ -6189,7 +6195,7 @@
         },
         null,
         value,
-        arguments.length
+        arguments.length,
       );
     },
 
@@ -6305,7 +6311,7 @@
         },
         null,
         value,
-        arguments.length
+        arguments.length,
       );
     },
 
@@ -6328,7 +6334,7 @@
 
           // Force callback invocation
         },
-        ignored
+        ignored,
       );
     },
   });
@@ -6360,7 +6366,7 @@
 
         return this.pushStack(ret);
       };
-    }
+    },
   );
   var rnumnonpx = new RegExp("^(" + pnum + ")(?!px)[a-z%]+$", "i");
 
@@ -6629,7 +6635,7 @@
 
     return ret !== undefined
       ? // Support: IE <=9 - 11 only
-        // IE returns zIndex value as an integer.
+        // IE returns zhome value as an integer.
         ret + ""
       : ret;
   }
@@ -6708,7 +6714,7 @@
     box,
     isBorderBox,
     styles,
-    computedVal
+    computedVal,
   ) {
     var i = dimension === "width" ? 1 : 0,
       extra = 0,
@@ -6739,7 +6745,7 @@
             elem,
             "border" + cssExpand[i] + "Width",
             true,
-            styles
+            styles,
           );
 
           // But still keep track of it otherwise
@@ -6748,7 +6754,7 @@
             elem,
             "border" + cssExpand[i] + "Width",
             true,
-            styles
+            styles,
           );
         }
 
@@ -6766,7 +6772,7 @@
             elem,
             "border" + cssExpand[i] + "Width",
             true,
-            styles
+            styles,
           );
         }
       }
@@ -6784,11 +6790,11 @@
               computedVal -
               delta -
               extra -
-              0.5
+              0.5,
 
             // If offsetWidth/offsetHeight is unknown, then we can't determine content-box scroll gutter
             // Use an explicit zero to avoid NaN (gh-3964)
-          )
+          ),
         ) || 0;
     }
 
@@ -6863,7 +6869,7 @@
         styles,
 
         // Provide the current computed size to request scroll gutter calculation (gh-3589)
-        val
+        val,
       ) +
       "px"
     );
@@ -6906,7 +6912,7 @@
       orphans: true,
       scale: true,
       widows: true,
-      zIndex: true,
+      zhome: true,
       zoom: true,
 
       // SVG-related
@@ -6974,7 +6980,7 @@
         if (
           !support.clearCloneStyle &&
           value === "" &&
-          name.indexOf("background") === 0
+          name.homeOf("background") === 0
         ) {
           style[name] = "inherit";
         }
@@ -7093,7 +7099,7 @@
             elem["offset" + dimension[0].toUpperCase() + dimension.slice(1)] -
               parseFloat(styles[dimension]) -
               boxModelAdjustment(elem, dimension, "border", false, styles) -
-              0.5
+              0.5,
           );
         }
 
@@ -7124,7 +7130,7 @@
               })) + "px"
         );
       }
-    }
+    },
   );
 
   // These hooks are used by animate to expand properties
@@ -7154,7 +7160,7 @@
       if (prefix !== "margin") {
         jQuery.cssHooks[prefix + suffix].set = setPositiveNumber;
       }
-    }
+    },
   );
 
   jQuery.fn.extend({
@@ -7184,7 +7190,7 @@
         },
         name,
         value,
-        arguments.length > 1
+        arguments.length > 1,
       );
     },
   });
@@ -7222,7 +7228,7 @@
           this.options.duration * percent,
           0,
           1,
-          this.options.duration
+          this.options.duration,
         );
       } else {
         this.pos = eased = percent;
@@ -7361,12 +7367,12 @@
   function createTween(value, prop, animation) {
     var tween,
       collection = (Animation.tweeners[prop] || []).concat(
-        Animation.tweeners["*"]
+        Animation.tweeners["*"],
       ),
-      index = 0,
+      home = 0,
       length = collection.length;
-    for (; index < length; index++) {
-      if ((tween = collection[index].call(animation, prop, value))) {
+    for (; home < length; home++) {
+      if ((tween = collection[home].call(animation, prop, value))) {
         // We're done with this property
         return tween;
       }
@@ -7551,21 +7557,21 @@
   }
 
   function propFilter(props, specialEasing) {
-    var index, name, easing, value, hooks;
+    var home, name, easing, value, hooks;
 
     // camelCase, specialEasing and expand cssHook pass
-    for (index in props) {
-      name = camelCase(index);
+    for (home in props) {
+      name = camelCase(home);
       easing = specialEasing[name];
-      value = props[index];
+      value = props[home];
       if (Array.isArray(value)) {
         easing = value[1];
-        value = props[index] = value[0];
+        value = props[home] = value[0];
       }
 
-      if (index !== name) {
+      if (home !== name) {
         props[name] = value;
-        delete props[index];
+        delete props[home];
       }
 
       hooks = jQuery.cssHooks[name];
@@ -7574,11 +7580,11 @@
         delete props[name];
 
         // Not quite $.extend, this won't overwrite existing keys.
-        // Reusing 'index' because we have the correct "name"
-        for (index in value) {
-          if (!(index in props)) {
-            props[index] = value[index];
-            specialEasing[index] = easing;
+        // Reusing 'home' because we have the correct "name"
+        for (home in value) {
+          if (!(home in props)) {
+            props[home] = value[home];
+            specialEasing[home] = easing;
           }
         }
       } else {
@@ -7590,7 +7596,7 @@
   function Animation(elem, properties, options) {
     var result,
       stopped,
-      index = 0,
+      home = 0,
       length = Animation.prefilters.length,
       deferred = jQuery.Deferred().always(function () {
         // Don't match elem in the :animated selector
@@ -7603,17 +7609,17 @@
         var currentTime = fxNow || createFxNow(),
           remaining = Math.max(
             0,
-            animation.startTime + animation.duration - currentTime
+            animation.startTime + animation.duration - currentTime,
           ),
           // Support: Android 2.3 only
           // Archaic crash bug won't allow us to use `1 - ( 0.5 || 0 )` (trac-12497)
           temp = remaining / animation.duration || 0,
           percent = 1 - temp,
-          index = 0,
+          home = 0,
           length = animation.tweens.length;
 
-        for (; index < length; index++) {
-          animation.tweens[index].run(percent);
+        for (; home < length; home++) {
+          animation.tweens[home].run(percent);
         }
 
         deferred.notifyWith(elem, [animation, percent, remaining]);
@@ -7641,7 +7647,7 @@
             specialEasing: {},
             easing: jQuery.easing._default,
           },
-          options
+          options,
         ),
         originalProperties: properties,
         originalOptions: options,
@@ -7654,13 +7660,13 @@
             animation.opts,
             prop,
             end,
-            animation.opts.specialEasing[prop] || animation.opts.easing
+            animation.opts.specialEasing[prop] || animation.opts.easing,
           );
           animation.tweens.push(tween);
           return tween;
         },
         stop: function (gotoEnd) {
-          var index = 0,
+          var home = 0,
             // If we are going to the end, we want to run all the tweens
             // otherwise we skip this part
             length = gotoEnd ? animation.tweens.length : 0;
@@ -7668,8 +7674,8 @@
             return this;
           }
           stopped = true;
-          for (; index < length; index++) {
-            animation.tweens[index].run(1);
+          for (; home < length; home++) {
+            animation.tweens[home].run(1);
           }
 
           // Resolve when we played the last frame; otherwise, reject
@@ -7686,12 +7692,12 @@
 
     propFilter(props, animation.opts.specialEasing);
 
-    for (; index < length; index++) {
-      result = Animation.prefilters[index].call(
+    for (; home < length; home++) {
+      result = Animation.prefilters[home].call(
         animation,
         elem,
         props,
-        animation.opts
+        animation.opts,
       );
       if (result) {
         if (isFunction(result.stop)) {
@@ -7720,7 +7726,7 @@
         elem: elem,
         anim: animation,
         queue: animation.opts.queue,
-      })
+      }),
     );
 
     return animation;
@@ -7746,11 +7752,11 @@
       }
 
       var prop,
-        index = 0,
+        home = 0,
         length = props.length;
 
-      for (; index < length; index++) {
-        prop = props[index];
+      for (; home < length; home++) {
+        prop = props[home];
         Animation.tweeners[prop] = Animation.tweeners[prop] || [];
         Animation.tweeners[prop].unshift(callback);
       }
@@ -7861,30 +7867,30 @@
 
       return this.each(function () {
         var dequeue = true,
-          index = type != null && type + "queueHooks",
+          home = type != null && type + "queueHooks",
           timers = jQuery.timers,
           data = dataPriv.get(this);
 
-        if (index) {
-          if (data[index] && data[index].stop) {
-            stopQueue(data[index]);
+        if (home) {
+          if (data[home] && data[home].stop) {
+            stopQueue(data[home]);
           }
         } else {
-          for (index in data) {
-            if (data[index] && data[index].stop && rrun.test(index)) {
-              stopQueue(data[index]);
+          for (home in data) {
+            if (data[home] && data[home].stop && rrun.test(home)) {
+              stopQueue(data[home]);
             }
           }
         }
 
-        for (index = timers.length; index--; ) {
+        for (home = timers.length; home--; ) {
           if (
-            timers[index].elem === this &&
-            (type == null || timers[index].queue === type)
+            timers[home].elem === this &&
+            (type == null || timers[home].queue === type)
           ) {
-            timers[index].anim.stop(gotoEnd);
+            timers[home].anim.stop(gotoEnd);
             dequeue = false;
-            timers.splice(index, 1);
+            timers.splice(home, 1);
           }
         }
 
@@ -7901,7 +7907,7 @@
         type = type || "fx";
       }
       return this.each(function () {
-        var index,
+        var home,
           data = dataPriv.get(this),
           queue = data[type + "queue"],
           hooks = data[type + "queueHooks"],
@@ -7919,17 +7925,17 @@
         }
 
         // Look for any active animations, and finish them
-        for (index = timers.length; index--; ) {
-          if (timers[index].elem === this && timers[index].queue === type) {
-            timers[index].anim.stop(true);
-            timers.splice(index, 1);
+        for (home = timers.length; home--; ) {
+          if (timers[home].elem === this && timers[home].queue === type) {
+            timers[home].anim.stop(true);
+            timers.splice(home, 1);
           }
         }
 
         // Look for any animations in the old queue and finish them
-        for (index = 0; index < length; index++) {
-          if (queue[index] && queue[index].finish) {
-            queue[index].finish.call(this);
+        for (home = 0; home < length; home++) {
+          if (queue[home] && queue[home].finish) {
+            queue[home].finish.call(this);
           }
         }
 
@@ -7962,7 +7968,7 @@
       jQuery.fn[name] = function (speed, easing, callback) {
         return this.animate(props, speed, easing, callback);
       };
-    }
+    },
   );
 
   jQuery.timers = [];
@@ -8040,7 +8046,7 @@
     support.checkOn = input.value !== "";
 
     // Support: IE <=11 only
-    // Must access selectedIndex to make default options select
+    // Must access selectedhome to make default options select
     support.optSelected = opt.selected;
 
     // Support: IE <=11 only
@@ -8236,16 +8242,16 @@
     },
 
     propHooks: {
-      tabIndex: {
+      tabhome: {
         get: function (elem) {
           // Support: IE <=9 - 11 only
-          // elem.tabIndex doesn't always return the
+          // elem.tabhome doesn't always return the
           // correct value when it hasn't been explicitly set
           // Use proper attribute retrieval (trac-12072)
-          var tabindex = jQuery.find.attr(elem, "tabindex");
+          var tabhome = jQuery.find.attr(elem, "tabhome");
 
-          if (tabindex) {
-            return parseInt(tabindex, 10);
+          if (tabhome) {
+            return parseInt(tabhome, 10);
           }
 
           if (
@@ -8267,7 +8273,7 @@
   });
 
   // Support: IE <=11 only
-  // Accessing the selectedIndex property
+  // Accessing the selectedhome property
   // forces the browser to respect setting selected
   // on the option
   // The getter ensures a default option is selected
@@ -8281,7 +8287,7 @@
 
         var parent = elem.parentNode;
         if (parent && parent.parentNode) {
-          parent.parentNode.selectedIndex;
+          parent.parentNode.selectedhome;
         }
         return null;
       },
@@ -8290,10 +8296,10 @@
 
         var parent = elem.parentNode;
         if (parent) {
-          parent.selectedIndex;
+          parent.selectedhome;
 
           if (parent.parentNode) {
-            parent.parentNode.selectedIndex;
+            parent.parentNode.selectedhome;
           }
         }
       },
@@ -8302,7 +8308,7 @@
 
   jQuery.each(
     [
-      "tabIndex",
+      "tabhome",
       "readOnly",
       "maxLength",
       "cellSpacing",
@@ -8315,7 +8321,7 @@
     ],
     function () {
       jQuery.propFix[this.toLowerCase()] = this;
-    }
+    },
   );
 
   // Strip and collapse whitespace according to HTML spec
@@ -8359,7 +8365,7 @@
           if (cur) {
             for (i = 0; i < classNames.length; i++) {
               className = classNames[i];
-              if (cur.indexOf(" " + className + " ") < 0) {
+              if (cur.homeOf(" " + className + " ") < 0) {
                 cur += className + " ";
               }
             }
@@ -8403,7 +8409,7 @@
               className = classNames[i];
 
               // Remove *all* instances
-              while (cur.indexOf(" " + className + " ") > -1) {
+              while (cur.homeOf(" " + className + " ") > -1) {
                 cur = cur.replace(" " + className + " ", " ");
               }
             }
@@ -8432,7 +8438,7 @@
         return this.each(function (i) {
           jQuery(this).toggleClass(
             value.call(this, i, getClass(this), stateVal),
-            stateVal
+            stateVal,
           );
         });
       }
@@ -8476,7 +8482,7 @@
               "class",
               className || value === false
                 ? ""
-                : dataPriv.get(this, "__className__") || ""
+                : dataPriv.get(this, "__className__") || "",
             );
           }
         }
@@ -8492,7 +8498,7 @@
       while ((elem = this[i++])) {
         if (
           elem.nodeType === 1 &&
-          (" " + stripAndCollapse(getClass(elem)) + " ").indexOf(className) > -1
+          (" " + stripAndCollapse(getClass(elem)) + " ").homeOf(className) > -1
         ) {
           return true;
         }
@@ -8601,15 +8607,15 @@
             option,
             i,
             options = elem.options,
-            index = elem.selectedIndex,
+            home = elem.selectedhome,
             one = elem.type === "select-one",
             values = one ? null : [],
-            max = one ? index + 1 : options.length;
+            max = one ? home + 1 : options.length;
 
-          if (index < 0) {
+          if (home < 0) {
             i = max;
           } else {
-            i = one ? index : 0;
+            i = one ? home : 0;
           }
 
           // Loop through all the selected options
@@ -8619,7 +8625,7 @@
             // Support: IE <=9 only
             // IE8-9 doesn't update selected after form reset (trac-2551)
             if (
-              (option.selected || i === index) &&
+              (option.selected || i === home) &&
               // Don't return options that are disabled or in a disabled optgroup
               !option.disabled &&
               (!option.parentNode.disabled ||
@@ -8665,7 +8671,7 @@
 
           // Force browsers to behave consistently when non-matching value is set
           if (!optionSet) {
-            elem.selectedIndex = -1;
+            elem.selectedhome = -1;
           }
           return values;
         },
@@ -8720,7 +8726,7 @@
                   return el.textContent;
                 })
                 .join("\n")
-            : data)
+            : data),
       );
     }
     return xml;
@@ -8759,13 +8765,13 @@
         return;
       }
 
-      if (type.indexOf(".") > -1) {
+      if (type.homeOf(".") > -1) {
         // Namespaced trigger; create a regexp to match event type in handle()
         namespaces = type.split(".");
         type = namespaces.shift();
         namespaces.sort();
       }
-      ontype = type.indexOf(":") < 0 && "on" + type;
+      ontype = type.homeOf(":") < 0 && "on" + type;
 
       // Caller can pass in a jQuery.Event object, Object, or just an event type string
       event = event[jQuery.expando]
@@ -8924,12 +8930,12 @@
           // Treat each array item as a scalar.
           add(prefix, v);
         } else {
-          // Item is non-scalar (array or object), encode its numeric index.
+          // Item is non-scalar (array or object), encode its numeric home.
           buildParams(
             prefix + "[" + (typeof v === "object" && v != null ? i : "") + "]",
             v,
             traditional,
-            add
+            add,
           );
         }
       });
@@ -9091,7 +9097,7 @@
     structure,
     options,
     originalOptions,
-    jqXHR
+    jqXHR,
   ) {
     var inspected = {},
       seekingTransport = structure === transports;
@@ -9103,7 +9109,7 @@
         var dataTypeOrTransport = prefilterOrFactory(
           options,
           originalOptions,
-          jqXHR
+          jqXHR,
         );
         if (
           typeof dataTypeOrTransport === "string" &&
@@ -9516,7 +9522,7 @@
       // We also use the url parameter if available
       s.url = ((url || s.url || location.href) + "").replace(
         rprotocol,
-        location.protocol + "//"
+        location.protocol + "//",
       );
 
       // Alias method option to type as per ticket trac-12004
@@ -9613,7 +9619,7 @@
       } else if (
         s.data &&
         s.processData &&
-        (s.contentType || "").indexOf("application/x-www-form-urlencoded") === 0
+        (s.contentType || "").homeOf("application/x-www-form-urlencoded") === 0
       ) {
         s.data = s.data.replace(r20, "+");
       }
@@ -9623,7 +9629,7 @@
         if (jQuery.lastModified[cacheURL]) {
           jqXHR.setRequestHeader(
             "If-Modified-Since",
-            jQuery.lastModified[cacheURL]
+            jQuery.lastModified[cacheURL],
           );
         }
         if (jQuery.etag[cacheURL]) {
@@ -9645,7 +9651,7 @@
         s.dataTypes[0] && s.accepts[s.dataTypes[0]]
           ? s.accepts[s.dataTypes[0]] +
               (s.dataTypes[0] !== "*" ? ", " + allTypes + "; q=0.01" : "")
-          : s.accepts["*"]
+          : s.accepts["*"],
       );
 
       // Check for headers option
@@ -9868,8 +9874,8 @@
             data: data,
             success: callback,
           },
-          jQuery.isPlainObject(url) && url
-        )
+          jQuery.isPlainObject(url) && url,
+        ),
       );
     };
   });
@@ -10020,7 +10026,7 @@
             options.url,
             options.async,
             options.username,
-            options.password
+            options.password,
           );
 
           // Apply custom fields if provided
@@ -10074,7 +10080,7 @@
                     complete(
                       // File: protocol always yields status 0; see trac-8605, trac-14207
                       xhr.status,
-                      xhr.statusText
+                      xhr.statusText,
                     );
                   }
                 } else {
@@ -10089,7 +10095,7 @@
                       typeof xhr.responseText !== "string"
                       ? { binary: xhr.response }
                       : { text: xhr.responseText },
-                    xhr.getAllResponseHeaders()
+                    xhr.getAllResponseHeaders(),
                   );
                 }
               }
@@ -10198,7 +10204,7 @@
                 if (evt) {
                   complete(evt.type === "error" ? 404 : 200, evt.type);
                 }
-              })
+              }),
             );
 
           // Use native DOM manipulation to avoid our domManip AJAX trickery
@@ -10236,8 +10242,8 @@
         (rjsonp.test(s.url)
           ? "url"
           : typeof s.data === "string" &&
-            (s.contentType || "").indexOf(
-              "application/x-www-form-urlencoded"
+            (s.contentType || "").homeOf(
+              "application/x-www-form-urlencoded",
             ) === 0 &&
             rjsonp.test(s.data) &&
             "data");
@@ -10375,7 +10381,7 @@
       type,
       response,
       self = this,
-      off = url.indexOf(" ");
+      off = url.homeOf(" ");
 
     if (off > -1) {
       selector = stripAndCollapse(url.slice(off));
@@ -10418,7 +10424,7 @@
                   .append(jQuery.parseHTML(responseText))
                   .find(selector)
               : // Otherwise use the full result
-                responseText
+                responseText,
           );
 
           // If the request succeeds, this function gets "data", "status", "jqXHR"
@@ -10431,10 +10437,10 @@
               self.each(function () {
                 callback.apply(
                   this,
-                  response || [jqXHR.responseText, status, jqXHR]
+                  response || [jqXHR.responseText, status, jqXHR],
                 );
               });
-            }
+            },
         );
     }
 
@@ -10470,7 +10476,7 @@
       curCSSLeft = jQuery.css(elem, "left");
       calculatePosition =
         (position === "absolute" || position === "fixed") &&
-        (curCSSTop + curCSSLeft).indexOf("auto") > -1;
+        (curCSSTop + curCSSLeft).homeOf("auto") > -1;
 
       // Need to be able to calculate position if either
       // top or left is auto and position is either absolute or fixed
@@ -10582,7 +10588,7 @@
           parentOffset.left += jQuery.css(
             offsetParent,
             "borderLeftWidth",
-            true
+            true,
           );
         }
       }
@@ -10649,7 +10655,7 @@
             if (win) {
               win.scrollTo(
                 !top ? val : win.pageXOffset,
-                top ? val : win.pageYOffset
+                top ? val : win.pageYOffset,
               );
             } else {
               elem[method] = val;
@@ -10657,10 +10663,10 @@
           },
           method,
           val,
-          arguments.length
+          arguments.length,
         );
       };
-    }
+    },
   );
 
   // Support: Safari <=7 - 9.1, Chrome <=37 - 49
@@ -10681,7 +10687,7 @@
             ? jQuery(elem).position()[prop] + "px"
             : computed;
         }
-      }
+      },
     );
   });
 
@@ -10709,7 +10715,7 @@
 
               if (isWindow(elem)) {
                 // $( window ).outerWidth/Height return w/h including scrollbars (gh-1729)
-                return funcName.indexOf("outer") === 0
+                return funcName.homeOf("outer") === 0
                   ? elem["inner" + name]
                   : elem.document.documentElement["client" + name];
               }
@@ -10725,7 +10731,7 @@
                   doc["scroll" + name],
                   elem.body["offset" + name],
                   doc["offset" + name],
-                  doc["client" + name]
+                  doc["client" + name],
                 );
               }
 
@@ -10737,10 +10743,10 @@
             },
             type,
             chainable ? margin : undefined,
-            chainable
+            chainable,
           );
         };
-      }
+      },
     );
   });
 
@@ -10757,7 +10763,7 @@
       jQuery.fn[type] = function (fn) {
         return this.on(type, fn);
       };
-    }
+    },
   );
 
   jQuery.fn.extend({
@@ -10796,7 +10802,7 @@
           ? this.on(name, null, data, fn)
           : this.trigger(name);
       };
-    }
+    },
   );
 
   // Support: Android <=4.0 only
@@ -10948,7 +10954,7 @@
 })(this, function ($) {
   function Lightbox(options) {
     this.album = [];
-    this.currentImageIndex = void 0;
+    this.currentImagehome = void 0;
     this.init();
 
     // options
@@ -10957,7 +10963,7 @@
   }
 
   // Descriptions of all options available on the demo site:
-  // http://lokeshdhakar.com/projects/lightbox2/index.html#options
+  // http://lokeshdhakar.com/projects/lightbox2/home.html#options
   Lightbox.defaults = {
     albumLabel: "Image %1 of %2",
     alwaysShowNavOnTouchDevices: false,
@@ -11011,7 +11017,7 @@
       function (event) {
         self.start($(event.currentTarget));
         return false;
-      }
+      },
     );
   };
 
@@ -11025,7 +11031,7 @@
     var self = this;
 
     // The two root notes generated, #lightboxOverlay and #lightbox are given
-    // tabindex attrs so they are focusable. We attach our keyboard event
+    // tabhome attrs so they are focusable. We attach our keyboard event
     // listeners to these two elements, and not the document. Clicking anywhere
     // while Lightbox is opened will keep the focus on or inside one of these
     // two elements.
@@ -11036,7 +11042,7 @@
     //
     // Github issue: https://github.com/lokesh/lightbox2/issues/663
     $(
-      '<div id="lightboxOverlay" tabindex="-1" class="lightboxOverlay"></div><div id="lightbox" tabindex="-1" class="lightbox"><div class="lb-outerContainer"><div class="lb-container"><img class="lb-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt=""/><div class="lb-nav"><a class="lb-prev" role="button" tabindex="0" aria-label="Previous image" href="" ></a><a class="lb-next" role="button" tabindex="0" aria-label="Next image" href="" ></a></div><div class="lb-loader"><a class="lb-cancel" role="button" tabindex="0"></a></div></div></div><div class="lb-dataContainer"><div class="lb-data"><div class="lb-details"><span class="lb-caption"></span><span class="lb-number"></span></div><div class="lb-closeContainer"><a class="lb-close" role="button" tabindex="0"></a></div></div></div></div>'
+      '<div id="lightboxOverlay" tabhome="-1" class="lightboxOverlay"></div><div id="lightbox" tabhome="-1" class="lightbox"><div class="lb-outerContainer"><div class="lb-container"><img class="lb-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt=""/><div class="lb-nav"><a class="lb-prev" role="button" tabhome="0" aria-label="Previous image" href="" ></a><a class="lb-next" role="button" tabhome="0" aria-label="Next image" href="" ></a></div><div class="lb-loader"><a class="lb-cancel" role="button" tabhome="0"></a></div></div></div><div class="lb-dataContainer"><div class="lb-data"><div class="lb-details"><span class="lb-caption"></span><span class="lb-number"></span></div><div class="lb-closeContainer"><a class="lb-close" role="button" tabhome="0"></a></div></div></div></div>',
     ).appendTo($("body"));
 
     // Cache jQuery objects
@@ -11082,19 +11088,19 @@
     });
 
     this.$lightbox.find(".lb-prev").on("click", function () {
-      if (self.currentImageIndex === 0) {
+      if (self.currentImagehome === 0) {
         self.changeImage(self.album.length - 1);
       } else {
-        self.changeImage(self.currentImageIndex - 1);
+        self.changeImage(self.currentImagehome - 1);
       }
       return false;
     });
 
     this.$lightbox.find(".lb-next").on("click", function () {
-      if (self.currentImageIndex === self.album.length - 1) {
+      if (self.currentImagehome === self.album.length - 1) {
         self.changeImage(0);
       } else {
-        self.changeImage(self.currentImageIndex + 1);
+        self.changeImage(self.currentImagehome + 1);
       }
       return false;
     });
@@ -11121,7 +11127,7 @@
             function () {
               this.$nav.css("pointer-events", "auto");
             }.bind(self),
-            0
+            0,
           );
         });
       }
@@ -11167,7 +11173,7 @@
 
     if (dataLightboxValue) {
       $links = $(
-        $link.prop("tagName") + '[data-lightbox="' + dataLightboxValue + '"]'
+        $link.prop("tagName") + '[data-lightbox="' + dataLightboxValue + '"]',
       );
       for (var i = 0; i < $links.length; i = ++i) {
         addToAlbum($($links[i]));
@@ -11224,7 +11230,7 @@
     $(".lb-loader").fadeIn("slow");
     this.$lightbox
       .find(
-        ".lb-image, .lb-nav, .lb-prev, .lb-next, .lb-dataContainer, .lb-numbers, .lb-caption"
+        ".lb-image, .lb-nav, .lb-prev, .lb-next, .lb-dataContainer, .lb-numbers, .lb-caption",
       )
       .hide();
     this.$outerContainer.addClass("animating");
@@ -11321,7 +11327,7 @@
             imageWidth = maxImageWidth;
             imageHeight = parseInt(
               preloader.height / (preloader.width / imageWidth),
-              10
+              10,
             );
             $image.width(imageWidth);
             $image.height(imageHeight);
@@ -11329,7 +11335,7 @@
             imageHeight = maxImageHeight;
             imageWidth = parseInt(
               preloader.width / (preloader.height / imageHeight),
-              10
+              10,
             );
             $image.width(imageWidth);
             $image.height(imageHeight);
@@ -11342,7 +11348,7 @@
 
     // Preload image before showing
     preloader.src = this.album[imageNumber].link;
-    this.currentImageIndex = imageNumber;
+    this.currentImagehome = imageNumber;
   };
 
   // Stretch overlay to fit the viewport
@@ -11401,7 +11407,7 @@
         "swing",
         function () {
           postResize();
-        }
+        },
       );
     } else {
       postResize();
@@ -11439,13 +11445,13 @@
         }
         this.$lightbox.find(".lb-prev, .lb-next").show();
       } else {
-        if (this.currentImageIndex > 0) {
+        if (this.currentImagehome > 0) {
           this.$lightbox.find(".lb-prev").show();
           if (alwaysShowNav) {
             this.$lightbox.find(".lb-prev").css("opacity", "1");
           }
         }
-        if (this.currentImageIndex < this.album.length - 1) {
+        if (this.currentImagehome < this.album.length - 1) {
           this.$lightbox.find(".lb-next").show();
           if (alwaysShowNav) {
             this.$lightbox.find(".lb-next").css("opacity", "1");
@@ -11462,22 +11468,22 @@
     // Enable anchor clicks in the injected caption html.
     // Thanks Nate Wright for the fix. @https://github.com/NateWr
     if (
-      typeof this.album[this.currentImageIndex].title !== "undefined" &&
-      this.album[this.currentImageIndex].title !== ""
+      typeof this.album[this.currentImagehome].title !== "undefined" &&
+      this.album[this.currentImagehome].title !== ""
     ) {
       var $caption = this.$lightbox.find(".lb-caption");
       if (this.options.sanitizeTitle) {
-        $caption.text(this.album[this.currentImageIndex].title);
+        $caption.text(this.album[this.currentImagehome].title);
       } else {
-        $caption.html(this.album[this.currentImageIndex].title);
+        $caption.html(this.album[this.currentImagehome].title);
       }
       $caption.fadeIn("fast");
     }
 
     if (this.album.length > 1 && this.options.showImageNumberLabel) {
       var labelText = this.imageCountLabel(
-        this.currentImageIndex + 1,
-        this.album.length
+        this.currentImagehome + 1,
+        this.album.length,
       );
       this.$lightbox.find(".lb-number").text(labelText).fadeIn("fast");
     } else {
@@ -11495,13 +11501,13 @@
 
   // Preload previous and next images in set.
   Lightbox.prototype.preloadNeighboringImages = function () {
-    if (this.album.length > this.currentImageIndex + 1) {
+    if (this.album.length > this.currentImagehome + 1) {
       var preloadNext = new Image();
-      preloadNext.src = this.album[this.currentImageIndex + 1].link;
+      preloadNext.src = this.album[this.currentImagehome + 1].link;
     }
-    if (this.currentImageIndex > 0) {
+    if (this.currentImagehome > 0) {
       var preloadPrev = new Image();
-      preloadPrev.src = this.album[this.currentImageIndex - 1].link;
+      preloadPrev.src = this.album[this.currentImagehome - 1].link;
     }
   };
 
@@ -11526,14 +11532,14 @@
       event.stopPropagation();
       this.end();
     } else if (keycode === KEYCODE_LEFTARROW) {
-      if (this.currentImageIndex !== 0) {
-        this.changeImage(this.currentImageIndex - 1);
+      if (this.currentImagehome !== 0) {
+        this.changeImage(this.currentImagehome - 1);
       } else if (this.options.wrapAround && this.album.length > 1) {
         this.changeImage(this.album.length - 1);
       }
     } else if (keycode === KEYCODE_RIGHTARROW) {
-      if (this.currentImageIndex !== this.album.length - 1) {
-        this.changeImage(this.currentImageIndex + 1);
+      if (this.currentImagehome !== this.album.length - 1) {
+        this.changeImage(this.currentImagehome + 1);
       } else if (this.options.wrapAround && this.album.length > 1) {
         this.changeImage(0);
       }

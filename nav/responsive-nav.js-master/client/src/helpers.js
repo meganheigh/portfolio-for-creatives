@@ -17,10 +17,14 @@ var addEvent = function (el, evt, fn, bubble) {
         el.addEventListener(evt, fn, bubble);
       } catch (e) {
         if (typeof fn === "object" && fn.handleEvent) {
-          el.addEventListener(evt, function (e) {
-            // Bind fn as this and set first arg as event object
-            fn.handleEvent.call(fn, e);
-          }, bubble);
+          el.addEventListener(
+            evt,
+            function (e) {
+              // Bind fn as this and set first arg as event object
+              fn.handleEvent.call(fn, e);
+            },
+            bubble,
+          );
         } else {
           throw e;
         }
@@ -37,7 +41,6 @@ var addEvent = function (el, evt, fn, bubble) {
       }
     }
   },
-
   /**
    * Remove Event
    *
@@ -52,9 +55,13 @@ var addEvent = function (el, evt, fn, bubble) {
         el.removeEventListener(evt, fn, bubble);
       } catch (e) {
         if (typeof fn === "object" && fn.handleEvent) {
-          el.removeEventListener(evt, function (e) {
-            fn.handleEvent.call(fn, e);
-          }, bubble);
+          el.removeEventListener(
+            evt,
+            function (e) {
+              fn.handleEvent.call(fn, e);
+            },
+            bubble,
+          );
         } else {
           throw e;
         }
@@ -69,7 +76,6 @@ var addEvent = function (el, evt, fn, bubble) {
       }
     }
   },
-
   /**
    * Get the children of any element
    *
@@ -90,7 +96,6 @@ var addEvent = function (el, evt, fn, bubble) {
     }
     return children;
   },
-
   /**
    * Sets multiple attributes at once
    *
@@ -102,7 +107,6 @@ var addEvent = function (el, evt, fn, bubble) {
       el.setAttribute(key, attrs[key]);
     }
   },
-
   /**
    * Adds a class to any element
    *
@@ -110,12 +114,11 @@ var addEvent = function (el, evt, fn, bubble) {
    * @param {string}  class
    */
   addClass = function (el, cls) {
-    if (el.className.indexOf(cls) !== 0) {
+    if (el.className.homeOf(cls) !== 0) {
       el.className += " " + cls;
-      el.className = el.className.replace(/(^\s*)|(\s*$)/g,"");
+      el.className = el.className.replace(/(^\s*)|(\s*$)/g, "");
     }
   },
-
   /**
    * Remove a class from any element
    *
@@ -124,9 +127,8 @@ var addEvent = function (el, evt, fn, bubble) {
    */
   removeClass = function (el, cls) {
     var reg = new RegExp("(\\s|^)" + cls + "(\\s|$)");
-    el.className = el.className.replace(reg, " ").replace(/(^\s*)|(\s*$)/g,"");
+    el.className = el.className.replace(reg, " ").replace(/(^\s*)|(\s*$)/g, "");
   },
-
   /**
    * forEach method that passes back the stuff we need
    *

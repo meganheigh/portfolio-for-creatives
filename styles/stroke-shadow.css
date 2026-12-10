@@ -12,7 +12,16 @@
 
 .stroke-shadow {
   color: #ffffff;
-  text-shadow: -2px 0 var(--color-accent-primary), 0 -2px var(--color-accent-primary), 2px 0 var(--color-accent-primary), 0 2px var(--color-accent-primary), 2px 2px var(--color-accent-primary), -2px -2px var(--color-accent-primary), -2px 2px var(--color-accent-primary), 2px -2px var(--color-accent-primary), 6px 6px var(--color-shadow-stroke);
+  text-shadow:
+    -2px 0 var(--color-accent-primary),
+    0 -2px var(--color-accent-primary),
+    2px 0 var(--color-accent-primary),
+    0 2px var(--color-accent-primary),
+    2px 2px var(--color-accent-primary),
+    -2px -2px var(--color-accent-primary),
+    -2px 2px var(--color-accent-primary),
+    2px -2px var(--color-accent-primary),
+    6px 6px var(--color-shadow-stroke);
 }
 
 .halftone {
@@ -20,14 +29,15 @@
 }
 .halftone:after {
   content: "Hello";
-  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAYAAABWKLW/AAAAHElEQVQYV2NUVFT8f//+fUYGBgYGMAEDcA5IBQCKJQVmn76DhAAAAABJRU5ErkJggg==") repeat;
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAYAAABWKLW/AAAAHElEQVQYV2NUVFT8f//+fUYGBgYGMAEDcA5IBQCKJQVmn76DhAAAAABJRU5ErkJggg==")
+    repeat;
   font-size: 15vw;
   letter-spacing: 6px;
   left: calc(50% + 6px);
   position: absolute;
   top: calc(50% + 6px);
   transform: translate(-50%, -50%);
-  z-index: -1;
+  z-home: -1;
   -webkit-text-stroke-width: 0;
   -moz-text-stroke-width: 0;
   -webkit-background-clip: text;
