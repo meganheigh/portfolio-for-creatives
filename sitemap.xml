@@ -44,56 +44,58 @@ For comprehensive SEO resources tailored for designers, including sitemap best p
 
 🔄 Remember: This is a REPLACE workflow, not an EDIT workflow!
 -->
+<?xml version="1.0" encoding="UTF-8"?>
+
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
        <loc>https://meganheigh.ca/</loc>
-       <lastmod>2026-12-10T09:04:02+00:00</lastmod>
+       <lastmod>2026-12-10T23:01:29+00:00</lastmod>
        <priority>1.0000</priority>
   </url>
   <url>
        <loc>https://meganheigh.ca/index.html</loc>
-       <lastmod>2026-12-10T09:04:02+00:00</lastmod>
+       <lastmod>2026-12-10T23:01:29+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://meganheigh.ca/work-new.html</loc>
-       <lastmod>2026-12-10T09:04:02+00:00</lastmod>
+       <lastmod>2026-12-10T23:01:29+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://meganheigh.ca/about.html</loc>
-       <lastmod>2026-12-10T09:04:02+00:00</lastmod>
+       <lastmod>2026-12-10T23:01:29+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://meganheigh.ca/project-moxie.html</loc>
-       <lastmod>2026-12-10T09:04:02+00:00</lastmod>
+       <lastmod>2026-12-10T23:01:29+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://meganheigh.ca/project-ruff.html</loc>
-       <lastmod>2026-12-10T09:04:02+00:00</lastmod>
+       <lastmod>2026-12-10T23:01:28+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://meganheigh.ca/project-dirtylaundry.html</loc>
-       <lastmod>2026-12-10T09:04:02+00:00</lastmod>
+       <lastmod>2026-12-10T23:01:29+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://meganheigh.ca/project-blackpixel.html</loc>
-       <lastmod>2026-12-10T09:04:01+00:00</lastmod>
+       <lastmod>2026-12-10T23:01:29+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://meganheigh.ca/project-thallo.html</loc>
-       <lastmod>2026-12-10T09:04:02+00:00</lastmod>
+       <lastmod>2026-12-10T23:01:29+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://meganheigh.ca/project-salty.html</loc>
-       <lastmod>2026-12-10T09:04:01+00:00</lastmod>
-       <priority>0.5120</priority>
+       <lastmod>2026-12-10T23:01:29+00:00</lastmod>
+       <priority>0.6400</priority>
   </url>
 </urlset>
